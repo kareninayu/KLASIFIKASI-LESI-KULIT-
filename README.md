@@ -2,7 +2,7 @@
 
 Prototype sistem triase rujukan lesi kulit dari foto, dengan perbandingan kinerja pada tiga kelompok warna kulit Fitzpatrick (I–II, III–IV, V–VI). Tugas akhir mata kuliah **Pembelajaran Mesin untuk Data Medis**, Institut Teknologi Sepuluh Nopember (ITS).
 
-> \\\*\\\*Peringatan:\\\*\\\* ini prototype untuk tugas kuliah. Bukan alat diagnosis dan belum divalidasi secara klinis. Keputusan tetap ada pada tenaga kesehatan.
+> **Peringatan:** ini prototype untuk tugas kuliah. Bukan alat diagnosis dan belum divalidasi secara klinis. Keputusan tetap ada pada tenaga kesehatan.
 
 ## 1\. Ringkasan
 
@@ -38,16 +38,16 @@ Untuk menjalankan di komputer lokal: `pip install -r requirements.txt`. Jalur fo
 
 Jalankan sel dari atas ke bawah.
 
-1. **Training dan evaluasi:** buka `notebooks/03\\\_training\\\_V2.ipynb`. Di Langkah 1 ada dua pengaturan penting:
+1. **Training dan evaluasi:** buka `training/1_training_V2.ipynb`. Di Langkah 1 ada dua pengaturan penting:
 
-   * `MODE = "penuh"`: 2 arsitektur × 5 lipatan (beberapa jam di Colab T4). Hasil disimpan di `hasil\\\_ml/v2/` di Drive.
-   * `MODE = "cepat"`: 1 arsitektur × 1 lipatan, untuk uji coba. Hasil di `hasil\\\_ml/v2\\\_cepat/`.
-   * `UJI\\\_COBA = True` menjalankan 1 epoch saja untuk mengecek bahwa kode berjalan.
-2. **Demo:** buka `app/04\\\_demo\\\_V2.ipynb`. Notebook ini hanya memuat model hasil langkah 1 (tanpa training) dan membuka aplikasi Gradio dengan link publik. Gunakan foto contoh dari PAD-UFES-20, bukan Fitzpatrick17k.
+   * `MODE = "penuh"`: 2 arsitektur × 5 lipatan (beberapa jam di Colab T4). Hasil disimpan di `hasil_ml/v2/` di Drive.
+   * `MODE = "cepat"`: 1 arsitektur × 1 lipatan, untuk uji coba. Hasil di `hasil_ml/v2_cepat/`.
+   * `UJI_COBA = True` menjalankan 1 epoch saja untuk mengecek bahwa kode berjalan.
+2. **Demo:** buka `app/2_demo_V2.ipynb`. Notebook ini hanya memuat model hasil langkah 1 (tanpa training) dan membuka aplikasi Gradio dengan link publik. Gunakan foto contoh dari PAD-UFES-20, bukan Fitzpatrick17k.
 
 ## 5\. Hasil utama
 
-Data Fitzpatrick17k, validasi silang 5 lipatan, ambang untuk target sensitivitas 90% (15.221 foto). Selang kepercayaan lengkap ada di `results/`.
+Data Fitzpatrick17k, validasi silang 5 lipatan, ambang untuk target sensitivitas 90% (15.221 foto). Selang kepercayaan lengkap dihitung oleh notebook training.
 
 **Kinerja keseluruhan**
 
@@ -70,23 +70,21 @@ Data Fitzpatrick17k, validasi silang 5 lipatan, ambang untuk target sensitivitas
 
 **Dugaan penyakit:** akurasi top-1 sekitar 0,41–0,45 dan top-3 sekitar 0,65–0,69 (55 kelas). Ini keluaran tambahan, bukan dasar keputusan rujuk.
 
-## 6\. Struktur folder
+## 6. Struktur folder
 
 ```
-KLASIFIKASI-LESI-KULIT/
+KLASIFIKASI-LESI-KULIT-/
 ├── README.md
 ├── LICENSE
 ├── requirements.txt
 ├── .gitignore
 ├── data/
-│   └── README.md          # sumber data dan syarat penggunaan (data tidak diunggah)
-├── notebooks/
-│   └── 03\\\_training\\\_V2.ipynb   # preprocessing, training, evaluasi, Grad-CAM, ringkasan
+│   └── README.md              # sumber data dan syarat penggunaan (data tidak diunggah)
+├── training/
+│   └── 1_training_V2.ipynb    # preprocessing, training, evaluasi, Grad-CAM, ringkasan
 ├── app/
-│   └── 04\\\_demo\\\_V2.ipynb       # demo aplikasi Gradio
-├── results/                   # tabel metrik dan gambar hasil (tanpa foto dataset)
-└── docs/
-    └── laporan.pdf            # laporan akhir
+│   └── 2_demo_V2.ipynb        # demo aplikasi Gradio
+└── results/                   # tempat tabel metrik dan gambar hasil (tanpa foto dataset)
 ```
 
 ## 7\. Lisensi dan sitasi
@@ -101,7 +99,7 @@ Jika memakai repositori ini, mohon sitasi:
 ## 8\. Peringatan dan keterbatasan
 
 * Prototype tugas kuliah, **bukan alat diagnosis**.
-* Foto dataset tidak boleh dipublikasikan. Gambar di folder `results/` sengaja tidak memuat foto Fitzpatrick17k.
+* Foto dataset tidak boleh dipublikasikan. Gambar yang ditaruh di folder `results/` tidak boleh memuat foto Fitzpatrick17k.
 * Kinerja pada kulit V–VI lebih rendah (sensitivitas) dan pada foto ponsel jauh lebih rendah daripada pada data Fitzpatrick17k.
 * Data tidak memiliki identitas pasien, sehingga tidak ada jaminan foto dari pasien yang sama berada di lipatan yang sama. Duplikat mirip dibersihkan dengan hash gambar, tetapi pemisahan per pasien tidak dapat dilakukan.
 * Kelompok warna kulit memakai label Fitzpatrick dari dataset, bukan pengukuran warna kulit objektif.
@@ -119,4 +117,3 @@ Departemen Teknologi Kedokteran,
 Fakultas Kedokteran dan Kesehatan,
 
 Institut Teknologi Sepuluh Nopember.
-
