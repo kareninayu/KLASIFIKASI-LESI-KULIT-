@@ -1,0 +1,16 @@
+# Data dan foto: Fitzpatrick17k tidak boleh disebarkan
+data/*
+!data/README.md
+*.jpg
+*.jpeg
+
+# Model hasil training (terlalu besar untuk GitHub, simpan di Drive)
+*.pt
+*.pth
+
+# Rahasia
+.env
+
+# Python dan Jupyter
+__pycache__/
+.ipynb_checkpoints/
