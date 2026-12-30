@@ -7,8 +7,8 @@
 ### Fitzpatrick17k (pelatihan dan evaluasi utama)
 - Isi: 16.577 foto klinis dari atlas dermatologi daring, dengan label penyakit (114 kondisi) dan label skala Fitzpatrick (1–6).
 - Pembuat: Groh et al. (2021).
-- Cara memperoleh: ikuti petunjuk resmi dari pembuat dataset (repositori Fitzpatrick17k di GitHub). Foto diunduh dari sumber aslinya, lalu disimpan di Google Drive pada folder bernama `finalfitz17k` (dicari otomatis oleh Langkah 2 di `notebooks/03_training_V2.ipynb`).
-- **Syarat penggunaan (dari pembuat dataset):** hanya untuk tujuan ilmiah dan medis, tidak boleh ditampilkan di depan umum, dan harus dihapus dari perangkat setelah penelitian selesai. Karena itu repositori ini tidak memuat foto Fitzpatrick17k, dan gambar hasil di `results/` dipilih agar tidak menampilkannya.
+- Cara memperoleh: ikuti petunjuk resmi dari pembuat dataset (repositori Fitzpatrick17k di GitHub). Foto diunduh dari sumber aslinya, lalu disimpan di Google Drive pada folder bernama `finalfitz17k` (dicari otomatis oleh Langkah 2 di `training/1_training_V2.ipynb`).
+- **Syarat penggunaan (dari pembuat dataset):** hanya untuk tujuan ilmiah dan medis, tidak boleh ditampilkan di depan umum, dan harus dihapus dari perangkat setelah penelitian selesai. Karena itu repositori ini tidak memuat foto Fitzpatrick17k, dan gambar hasil di `results/` tidak boleh menampilkannya.
 
 ### PAD-UFES-20 (uji eksternal foto ponsel)
 - Isi: 2.298 foto lesi kulit yang diambil dengan ponsel, beserta data klinis.
@@ -18,7 +18,7 @@
 
 ## Struktur di Google Drive yang diharapkan notebook
 
-Notebook mencari folder-folder ini secara otomatis di Google Drive (Langkah 2 di `notebooks/03_training_V2.ipynb`). Nama folder dan file harus sama:
+Notebook mencari folder-folder ini secara otomatis di Google Drive (Langkah 2 di `training/1_training_V2.ipynb`). Nama folder dan file harus sama:
 
 ```
 MyDrive/
