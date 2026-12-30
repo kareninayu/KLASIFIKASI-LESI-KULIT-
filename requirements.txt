@@ -1,0 +1,12 @@
+# Pustaka yang dipakai notebook. Kebanyakan sudah ada di Google Colab.
+# Untuk mengunci versi, jalankan `pip freeze` di Colab lalu salin versi pustaka di bawah ini.
+torch
+torchvision
+numpy
+pandas
+scikit-learn
+matplotlib
+Pillow
+tqdm
+openpyxl
+gradio
